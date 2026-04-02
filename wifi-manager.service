@@ -1,0 +1,22 @@
+[Unit]
+Description=WiFi Hotspot Manager Daemon
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/bjorn/wifi-manager/wifi_manager.py -c /home/bjorn/wifi-manager/config.json -i wlan0
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Create log directory
+ExecStartPre=/bin/mkdir -p /var/log/wifi-manager
+ExecStartPre=/bin/chmod 755 /var/log/wifi-manager
+
+# Environment
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

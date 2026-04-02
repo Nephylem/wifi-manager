@@ -1,0 +1,23 @@
+{
+  "default_interface": "wlan0",
+  "log_level": "INFO",
+  "networks": [
+    {
+      "ssid": "iPhone",
+      "psk": "yourpassword",
+      "priority": 1
+    },
+    {
+      "ssid": "HomeWiFi",
+      "psk": "yourpassword",
+      "priority": 2
+    },
+    {
+      "ssid": "OfficeWiFi",
+      "psk": "yourpassword",
+      "priority": 3
+    }
+  ],
+  "check_interval": 10,
+  "ping_hosts": ["8.8.8.8", "1.1.1.1"]
+}
